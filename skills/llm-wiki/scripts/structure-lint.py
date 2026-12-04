@@ -12,7 +12,8 @@ ERRORS (exit 1):
 WARNINGS (exit 0):
   3. Gaps in the finding-number sequence (at most 20 shown).
   4. A file that could not be read.
-Code blocks (backtick or tilde fences), inline code and HTML comments are ignored everywhere.
+Code blocks (backtick or tilde fences, closed by a fence at least as long), inline code and HTML
+comments are ignored everywhere. Fences are removed before comments.
 Exit 2: the folder does not exist.
 
 Ported from context-bridge's scripts/wiki-lint.py (same author, MIT), keeping only the two checks
@@ -22,7 +23,7 @@ import re
 import sys
 from pathlib import Path
 
-FENCE = re.compile(r"^[ \t]*(```|~~~).*?^[ \t]*\1", re.S | re.M)
+FENCE = re.compile(r"^[ \t]*(`{3,}|~{3,})[^\n]*\n.*?^[ \t]*\1[`~]*[ \t]*$", re.S | re.M)
 COMMENT = re.compile(r"<!--.*?-->", re.S)
 INLINE = re.compile(r"`[^`\n]*`")
 LINK = re.compile(r"\[\[([^\]]+)\]\]")
@@ -43,7 +44,8 @@ def target(raw):
 
 def resolves(t, page, wiki, stems, ids):
     if "/" not in t:
-        return t in stems or t in ids or t.replace("-", "") in ids
+        name = t[:-3] if t.endswith(".md") else t
+        return name in stems or t in ids or t.replace("-", "") in ids
     for base in (page.parent, wiki):
         p = base / t
         if p.is_file() or p.with_name(p.name + ".md").is_file():

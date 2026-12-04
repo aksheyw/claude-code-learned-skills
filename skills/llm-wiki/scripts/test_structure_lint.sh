@@ -31,4 +31,11 @@ rm $D/c/b.md
 printf -- '## F1\n## F1000000000\n' > $D/c/_findings.md
 out=$(python3 "$S" $D/c); check $? 0 "huge gap is a bounded warning"
 check "$(echo "$out" | grep -c 'F21 \.\.\.')" 1 "gap list stops at 20"
+# fix-check round: long fences, [[name.md]], fence before comment
+mkdir -p $D/f
+printf -- 'x\n' > $D/f/storage.md
+printf -- '~~~~\n~~~\n[[inside-long-fence]]\n~~~~\n[[storage.md]]\n' > $D/f/a.md
+out=$(python3 "$S" $D/f); check $? 0 "four-tilde fence holds a three-tilde line; [[storage.md]] resolves"
+printf -- '```\n<!--\n```\n[[missing-after-fence]]\n<!-- real comment -->\n' > $D/f/b.md
+out=$(python3 "$S" $D/f); check $? 1 "a <!-- inside a fence does not hide a later broken link"
 rm -rf "$D"; echo "RESULT: $pass passed, $fail failed"; [ $fail -eq 0 ]
