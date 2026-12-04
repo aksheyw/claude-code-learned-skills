@@ -18,4 +18,17 @@ printf -- '## F1\n## F4\n' > $D/ok/_findings.md
 out=$(python3 "$S" $D/ok); check $? 0 "gap alone is a warning"
 check "$(echo "$out" | grep -c 'missing finding numbers F2, F3')" 1 "gap listed"
 python3 "$S" $D/nope 2>/dev/null; check $? 2 "missing folder"
+# Codex review 2026-12-04: comments, tilde fences, qualified paths, directories named .md, huge gaps
+mkdir -p $D/c/decisions $D/c/archive.md
+printf -- 'decision\n' > $D/c/decisions/storage.md
+printf -- '<!-- ## F1 example -->\n## F1 real\n## F2\n' > $D/c/_findings.md
+printf -- '~~~\n[[in-tilde-fence]]\n~~~\n<!-- [[in-comment]] -->\n[[decisions/storage]] [[storage]] [[F1]]\n' > $D/c/a.md
+out=$(python3 "$S" $D/c); check $? 0 "comment, tilde fence, folder link and dir named .md are fine"
+printf -- '[[missing/storage]] [[decisions]]\n' > $D/c/b.md
+out=$(python3 "$S" $D/c); check $? 1 "qualified link to a missing file, and to a folder, are broken"
+check "$(echo "$out" | grep -c 'broken link')" 2 "both qualified links reported"
+rm $D/c/b.md
+printf -- '## F1\n## F1000000000\n' > $D/c/_findings.md
+out=$(python3 "$S" $D/c); check $? 0 "huge gap is a bounded warning"
+check "$(echo "$out" | grep -c 'F21 \.\.\.')" 1 "gap list stops at 20"
 rm -rf "$D"; echo "RESULT: $pass passed, $fail failed"; [ $fail -eq 0 ]

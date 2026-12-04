@@ -8,7 +8,8 @@ Audit the project wiki for quality issues. Follow the lint operation from `~/.cl
 ## Steps
 
 1. **Verify wiki exists**
-   - If `wiki/` does not exist but `.claude/wiki/` does, the wiki is in its old location: say so, offer to move it with `mv .claude/wiki wiki`, and stop.
+   - If `wiki/` does not exist but `.claude/wiki/` does, the wiki is in its old location: say so, tell the user that `/wiki-init` can move it, and stop. This command never moves files.
+   - If both exist and `.claude/wiki/` holds any page, report both folders with their page counts and stop. Do not guess which one is current; `/wiki-init` resolves it.
    - If neither exists: "No wiki found. Use `/wiki-init` to set one up."
    - If `wiki/` exists but has no `_index.md` (for example a two-file notebook of `_hot.md` and `_log.md`), say so and offer to run `/wiki-init`. It adds only the missing files and leaves the existing ones untouched. Do not continue until `_index.md` exists.
 

@@ -8,7 +8,12 @@ Set up an LLMwiki for the current project. This creates a `wiki/` directory that
 ## Steps
 
 1. **Check prerequisites**
-   - If `wiki/` does not exist but `.claude/wiki/` does, the wiki is in its old location: say so, offer to move it with `mv .claude/wiki wiki`, and stop.
+   - If both `wiki/` and `.claude/wiki/` exist and `.claude/wiki/` holds any page: stop. Report both folders with their page counts, and write nothing into either until the user says which one to keep.
+   - If `wiki/` does not exist but `.claude/wiki/` does, the wiki is in its old location. Show one move plan and do nothing until the user says yes. The plan lists:
+     (a) files in `.claude/wiki/` that git ignores today (`git check-ignore`), and the ignore lines that must be added for `wiki/` BEFORE the move so they stay out of git;
+     (b) relative links in the moved pages that start with `../` and need one fewer `../` after the move;
+     (c) every `.claude/wiki/` in the project's `CLAUDE.md` that changes to `wiki/`.
+     After a yes: add the ignore lines, run `mv .claude/wiki wiki`, apply (b) and (c), then show `git status`. Then continue with the steps below.
    - If neither exists, create `wiki/`.
    - If it exists, check `_index.md`, `_log.md` and `_schema.md` one at a time. Step 2 creates only the missing ones. Never overwrite or reformat a file that is already there, including a `_hot.md` or `_log.md` kept as a simple two-file notebook. If all three exist, report current state and stop.
    - Read CLAUDE.md to detect project type, name, and tech stack
