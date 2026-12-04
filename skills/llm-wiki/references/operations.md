@@ -113,6 +113,11 @@ Always cite wiki pages using Obsidian `[[...]]` syntax. Cite external files (doc
    ```
    It reads the legal value set from each `_schema.md` (never hardcoded), scans pages recursively, and classifies each violation (`numeric` / `case-variant` / `annotated` / `off-vocabulary`). Fields a schema declares but never enumerates are reported `not enforced`, never flagged. Flag-only — see Rules. Exit 0 clean / 1 violations / 2 error.
    If `node --version` fails because Node.js is not installed, skip this check and report it as `Check 7 skipped: Node.js not installed`. Run the other checks as normal. Do not install Node yourself, and do not eyeball the check instead.
+8. **Links and finding numbers** (deterministic): broken `[[links]]`, and repeated, backwards or missing finding numbers in `_findings.md`. Run the checker:
+   ```bash
+   python3 ~/.claude/skills/llm-wiki/scripts/structure-lint.py wiki
+   ```
+   A link counts as working when it names a page, a file path (from the page or the wiki folder), or an ID heading such as `## F50`. Exit 0 clean or warnings only / 1 errors / 2 no folder. Ported from context-bridge's `wiki-lint.py`. If `python3` is missing, report `Check 8 skipped: Python not installed`.
 
 ### Output Format
 ```
@@ -136,7 +141,7 @@ SUGGESTED FIXES:
 - Don't auto-fix — report issues and let user/agent decide
 - Contradictions are CRITICAL — always surface them first
 - Can be combined with `/loop` for periodic maintenance
-- Check 7 is the only deterministic check — run its script for exact counts. Never auto-normalize its findings: numeric `90`→`high`, or whether `shipped` should become a legal `status`, is a judgment call (the fix may be to correct the value OR to extend the `_schema.md` vocabulary). Surface; let the user choose.
+- Checks 7 and 8 are the deterministic checks — run their scripts for exact counts; never eyeball them. Never auto-normalize its findings: numeric `90`→`high`, or whether `shipped` should become a legal `status`, is a judgment call (the fix may be to correct the value OR to extend the `_schema.md` vocabulary). Surface; let the user choose.
 
 ---
 

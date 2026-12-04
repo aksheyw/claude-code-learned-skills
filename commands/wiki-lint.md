@@ -44,6 +44,11 @@ Audit the project wiki for quality issues. Follow the lint operation from `~/.cl
    - Run `node ~/.claude/skills/llm-wiki/scripts/frontmatter-vocab-lint.mjs` from the project root and fold its findings into the report (it validates `status`/`confidence` values against the vocabulary declared in `_schema.md`)
    - If `node --version` fails because Node.js is not installed, skip this check and report it as `Check 7 skipped: Node.js not installed`. Run the other checks as normal. Do not install Node yourself, and do not eyeball the check instead.
 
+   **Check 8 — Links and finding numbers (deterministic):**
+   - Run `python3 ~/.claude/skills/llm-wiki/scripts/structure-lint.py wiki` from the project root and fold its findings into the report: broken `[[links]]` as WARNING, and repeated, backwards or missing finding numbers in `_findings.md`.
+   - A link counts as working when it names a page, a file path, or an ID heading such as `## F50` anywhere in the wiki. Report the rest; do not delete or rewrite links yourself.
+   - If `python3 --version` fails, skip this check and report it as `Check 8 skipped: Python not installed`. Do not install Python yourself.
+
 4. **Output report**
    ```
    WIKI LINT REPORT — [project name]
