@@ -92,7 +92,7 @@ and five of the ten ship a copy-paste GitHub Actions step, so CI keeps the fix f
 
 | Skill | What it does | When to use |
 |-------|--------------|-------------|
-| **[llm-wiki](skills/llm-wiki/SKILL.md)** | A wiki per project that compounds across sessions: ingest a learning, query a past decision, lint for contradictions. A working implementation of [Karpathy's LLMwiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). It's now the convention in 16 of my projects, and the biggest of those wikis is 358 pages. Ships with 4 slash commands ([`/wiki-init`](commands/wiki-init.md), [`/wiki-ingest`](commands/wiki-ingest.md), [`/wiki-query`](commands/wiki-query.md), [`/wiki-lint`](commands/wiki-lint.md)) and a linter for frontmatter vocabulary | Any project that outlives one session |
+| **[llm-wiki](skills/llm-wiki/SKILL.md)** | A wiki per project that compounds across sessions: ingest a learning, query a past decision, lint for contradictions. A working implementation of [Karpathy's LLMwiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). It's now the convention in 16 of my projects, and the biggest of those wikis is 358 pages. Ships with 4 slash commands ([`/wiki-init`](commands/wiki-init.md), [`/wiki-ingest`](commands/wiki-ingest.md), [`/wiki-query`](commands/wiki-query.md), [`/wiki-lint`](commands/wiki-lint.md)) a linter for frontmatter vocabulary, and a check for broken links and finding numbers | Any project that outlives one session |
 
 </details>
 

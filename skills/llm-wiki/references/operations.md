@@ -113,6 +113,11 @@ Always cite wiki pages using Obsidian `[[...]]` syntax. Cite external files (doc
    ```
    It reads the legal value set from each `_schema.md` (never hardcoded), scans pages recursively, and classifies each violation (`numeric` / `case-variant` / `annotated` / `off-vocabulary`). Fields a schema declares but never enumerates are reported `not enforced`, never flagged. Flag-only — see Rules. Exit 0 clean / 1 violations / 2 error.
    If `node --version` fails because Node.js is not installed, skip this check and report it as `Check 7 skipped: Node.js not installed`. Run the other checks as normal. Do not install Node yourself, and do not eyeball the check instead.
+8. **Links and finding numbers** (deterministic): broken `[[links]]`, and repeated, backwards or missing finding numbers in `_findings.md`. Run the checker:
+   ```bash
+   python3 ~/.claude/skills/llm-wiki/scripts/structure-lint.py wiki
+   ```
+   A link counts as working when it names a page, a file path (from the page or the wiki folder), or an ID heading such as `## F50`. Exit 0 clean or warnings only / 1 errors / 2 no folder. Ported from context-bridge's `wiki-lint.py`. If `python3` is missing, report `Check 8 skipped: Python not installed`.
 
 ### Output Format
 ```
@@ -136,7 +141,7 @@ SUGGESTED FIXES:
 - Don't auto-fix — report issues and let user/agent decide
 - Contradictions are CRITICAL — always surface them first
 - Can be combined with `/loop` for periodic maintenance
-- Check 7 is the only deterministic check — run its script for exact counts. Never auto-normalize its findings: numeric `90`→`high`, or whether `shipped` should become a legal `status`, is a judgment call (the fix may be to correct the value OR to extend the `_schema.md` vocabulary). Surface; let the user choose.
+- Checks 7 and 8 are the deterministic checks — run their scripts for exact counts; never eyeball them. Never auto-normalize its findings: numeric `90`→`high`, or whether `shipped` should become a legal `status`, is a judgment call (the fix may be to correct the value OR to extend the `_schema.md` vocabulary). Surface; let the user choose.
 
 ---
 
@@ -145,7 +150,7 @@ SUGGESTED FIXES:
 **Purpose:** Set up the wiki for a new project.
 
 ### Process
-1. If `wiki/` does not exist but `.claude/wiki/` does, the wiki is in its old location: say so, offer to move it with `mv .claude/wiki wiki`, and stop. Otherwise, create `wiki/` if it does not exist. Steps 2-4 create a file **only if it does not already exist**. If one does, leave it untouched and report its current state instead (same guard as `/wiki-init`). The folder can exist for other reasons, so check each file on its own.
+1. If `wiki/` does not exist but `.claude/wiki/` does, the wiki is in its old location. Show one move plan and wait for a yes: one ignore line per file git ignores there today (never a blanket `wiki/` line), every relative link that leaves the wiki recomputed to point at the same file, and the `CLAUDE.md` lines that change. After the yes, check `wiki/` is still absent, use `git mv` in a git repository, and verify page count, ignored files and tracked files afterwards. If both folders exist and `.claude/wiki/` holds any page, report both and stop until the user picks one. Only Init moves files; Ingest, Query and Lint report the old place and stop. Otherwise, create `wiki/` if it does not exist. Steps 2-4 create a file **only if it does not already exist**. If one does, leave it untouched and report its current state instead (same guard as `/wiki-init`). The folder can exist for other reasons, so check each file on its own.
 2. Create `_schema.md` — auto-detect project type from CLAUDE.md and suggest topic categories
 3. Create `_index.md` — empty catalog with header
 4. Create `_log.md` — empty log with header
